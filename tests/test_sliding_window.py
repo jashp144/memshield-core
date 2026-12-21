@@ -75,8 +75,8 @@ def test_sliding_counter_burst_and_recovery():
     assert limiter.acquire("user1") is True
     assert limiter.acquire("user1") is False
 
-    time.sleep(0.12)
-    # New window starts
+    time.sleep(0.22)
+    # Full sliding-window decay completed (prev_count cleared across >= 2 windows)
     assert limiter.acquire("user1") is True
 
 
